@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b12">
+<title>eqpambição_01 | Loja Digital</title>
+<style>
+:root{--bg:#050a11;--panel:#0a1520;--cyan:#19e6df;--cyan2:#00bfc9;--muted:#9db1bd;--white:#eefcff;--line:rgba(32,230,223,.35);--glow:0 0 18px rgba(25,230,223,.25)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 20%,#092333 0,transparent 38%),var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;background:rgba(4,10,16,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(25,230,223,.18)}
+.nav{max-width:1180px;margin:auto;padding:17px 22px;display:flex;align-items:center;gap:28px}
+.logo{font-weight:900;letter-spacing:.7px;line-height:1.05;color:var(--cyan);font-size:20px;text-shadow:0 0 15px #00cdd0}.logo span{display:block;color:#d8ffff;font-size:11px;letter-spacing:3px;margin-top:4px}
+nav{display:flex;gap:22px;margin:auto}nav a{color:#c5d5dc;text-decoration:none;font-size:12px;text-transform:uppercase;letter-spacing:.7px}nav a:hover{color:var(--cyan)}
+.actions{display:flex;gap:10px;align-items:center}.search{background:#101d29;border:1px solid #203b48;border-radius:9px;padding:10px 12px;color:white;width:150px;outline:none}.cart{border:0;background:var(--cyan);color:#032026;border-radius:10px;padding:11px 14px;font-weight:900;cursor:pointer;box-shadow:var(--glow)}
+.hero{max-width:1180px;margin:24px auto 0;padding:55px 7%;min-height:320px;border:1px solid rgba(25,230,223,.22);border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(105deg,rgba(3,12,20,.97),rgba(3,25,38,.76)),radial-gradient(circle at 78% 50%,#087b89,transparent 35%);box-shadow:var(--glow)}
+.hero:after{content:"";position:absolute;width:390px;height:390px;border:1px solid rgba(25,230,223,.3);border-radius:50%;right:7%;top:-30px;box-shadow:0 0 0 30px rgba(25,230,223,.035),0 0 0 65px rgba(25,230,223,.025)}
+.hero-content{position:relative;z-index:1;max-width:570px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:3px;text-transform:uppercase}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.02;margin:14px 0}.hero h1 span{color:var(--cyan);text-shadow:0 0 20px rgba(25,230,223,.35)}.hero p{color:#b8cbd3;max-width:470px;line-height:1.6}.primary{display:inline-block;margin-top:12px;padding:13px 22px;border-radius:30px;background:var(--cyan);color:#032026;text-decoration:none;font-size:13px;font-weight:900;box-shadow:var(--glow)}
+main{max-width:1180px;margin:48px auto;padding:0 22px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px}.section-head h2{margin:0;font-size:25px}.section-head p{color:var(--muted);margin:6px 0 0;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.product{background:linear-gradient(160deg,#0c1c28,#07111a);border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:var(--glow);transition:.2s;min-width:0}.product:hover{transform:translateY(-5px);border-color:var(--cyan);box-shadow:0 0 25px rgba(25,230,223,.28)}
+.product-art{height:155px;border-radius:10px;background:radial-gradient(circle at 50% 45%,rgba(25,230,223,.22),transparent 55%),linear-gradient(145deg,#122c3a,#071019);display:grid;place-items:center;font-size:66px;border:1px solid rgba(25,230,223,.12)}
+.tag{display:inline-block;color:var(--cyan);font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-top:14px}.product h3{font-size:16px;margin:7px 0}.desc{font-size:12px;color:var(--muted);min-height:32px}.price{font-size:18px;color:var(--cyan);font-weight:900;margin:12px 0}.add{width:100%;border:0;border-radius:8px;background:var(--cyan);color:#032026;font-weight:900;padding:11px 8px;cursor:pointer}.add:hover,.cart:hover{filter:brightness(1.1)}
+.info{margin:48px 0;padding:25px;border:1px solid rgba(25,230,223,.2);border-radius:14px;background:#08141e;display:flex;gap:20px;justify-content:space-around;flex-wrap:wrap}.info div{color:#c3d6de;font-size:13px}.info b{color:var(--cyan);display:block;margin-bottom:5px}
+footer{border-top:1px solid rgba(25,230,223,.16);padding:26px 20px;text-align:center;color:#78909c;font-size:12px}
+.drawer-backdrop{position:fixed;inset:0;background:#0009;z-index:20;display:none}.drawer{position:fixed;right:0;top:0;height:100%;width:min(420px,92vw);background:#08141e;border-left:1px solid var(--line);z-index:21;padding:22px;transform:translateX(105%);transition:.25s;display:flex;flex-direction:column}.drawer.open{transform:translateX(0)}.drawer-backdrop.open{display:block}.drawer-head{display:flex;justify-content:space-between;align-items:center}.drawer h2{margin:0}.close{background:transparent;border:1px solid #31505b;color:white;border-radius:8px;padding:8px 12px;cursor:pointer}.cart-items{flex:1;overflow:auto;margin:18px 0}.cart-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #1c3440;padding:13px 0;font-size:14px}.remove{background:none;border:0;color:#ff8d8d;cursor:pointer}.total{display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin:12px 0}.checkout{border:0;background:var(--cyan);padding:14px;border-radius:9px;font-weight:900;color:#032026;cursor:pointer}.notice{font-size:11px;color:#8da5af;line-height:1.5;margin-top:10px}
+@media(max-width:850px){nav{display:none}.search{width:115px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{margin:14px 14px 0;padding:42px 25px;min-height:300px}.hero:after{right:-180px}}
+@media(max-width:480px){.nav{padding:14px}.logo{font-size:17px}.search{display:none}.hero h1{font-size:37px}.grid{gap:11px}.product{padding:10px}.product-art{height:120px;font-size:52px}.product h3{font-size:14px}.price{font-size:16px}main{padding:0 14px;margin-top:36px}.section-head h2{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="logo">eqpambição_01<span>LOJA DIGITAL</span></div>
+  <nav><a href="#inicio">Início</a><a href="#produtos">Produtos</a><a href="#vantagens">Vantagens</a><a href="#contato">Contato</a></nav>
+  <div class="actions"><input class="search" id="search" placeholder="Buscar..." aria-label="Buscar produtos"><button class="cart" id="openCart">🛒 <span id="count">0</span></button></div>
+</div></header>
+<section class="hero" id="inicio"><div class="hero-content">
+  <div class="eyebrow">Sua loja digital</div>
+  <h1>TECNOLOGIA<br><span>ao seu alcance.</span></h1>
+  <p>Encontre seus produtos digitais favoritos em um só lugar. Escolha, adicione ao carrinho e confira seu pedido.</p>
+  <a class="primary" href="#produtos">VER PRODUTOS&nbsp; →</a>
+</div></section>
+<main>
+  <div class="section-head" id="produtos"><div><h2>Mais procurados</h2><p>Confira alguns destaques da nossa loja</p></div></div>
+  <section class="grid" id="grid">
+    <article class="product" data-name="Produto Digital 01"><div class="product-art">🎧</div><span class="tag">Destaque</span><h3>Produto Digital 01</h3><div class="desc">Descrição demonstrativa do produto.</div><div class="price">R$ 29,90</div><button class="add" data-id="1">Adicionar ao carrinho</button></article>
+    <article class="product" data-name="Produto Digital 02"><div class="product-art">📱</div><span class="tag">Mais vendido</span><h3>Produto Digital 02</h3><div class="desc">Descrição demonstrativa do produto.</div><div class="price">R$ 49,90</div><button class="add" data-id="2">Adicionar ao carrinho</button></article>
+    <article class="product" data-name="Produto Digital 03"><div class="product-art">🎮</div><span class="tag">Oferta</span><h3>Produto Digital 03</h3><div class="desc">Descrição demonstrativa do produto.</div><div class="price">R$ 39,90</div><button class="add" data-id="3">Adicionar ao carrinho</button></article>
+    <article class="product" data-name="Produto Digital 04"><div class="product-art">⌚</div><span class="tag">Novidade</span><h3>Produto Digital 04</h3><div class="desc">Descrição demonstrativa do produto.</div><div class="price">R$ 59,90</div><button class="add" data-id="4">Adicionar ao carrinho</button></article>
+  </section>
+  <section class="info" id="vantagens"><div><b>✦ Compra simples</b>Escolha seus produtos facilmente</div><div><b>◈ Atendimento</b>Suporte ao cliente</div><div><b>✓ Pedido organizado</b>Confira tudo no carrinho</div></section>
+</main>
+<footer id="contato">eqpambição_01 © 2026 · Loja demonstrativa — personalize produtos, preços e meios de pagamento antes de publicar.</footer>
+<div class="drawer-backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho de compras">
+ <div class="drawer-head"><h2>Seu carrinho</h2><button class="close" id="closeCart">Fechar ✕</button></div>
+ <div class="cart-items" id="items"><p style="color:#9db1bd">Seu carrinho está vazio.</p></div>
+ <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+ <button class="checkout" id="checkout">Continuar (demonstração)</button>
+ <p class="notice">Esta é uma prévia visual. O checkout e o pagamento ainda não estão conectados; nenhum pagamento será cobrado.</p>
+</aside>
+<script>
+const products=[{id:1,name:"Produto Digital 01",price:29.90},{id:2,name:"Produto Digital 02",price:49.90},{id:3,name:"Produto Digital 03",price:39.90},{id:4,name:"Produto Digital 04",price:59.90}];
+let cart=[];
+const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const drawer=document.getElementById('drawer'),backdrop=document.getElementById('backdrop');
+function showCart(){drawer.classList.add('open');backdrop.classList.add('open')}
+function hideCart(){drawer.classList.remove('open');backdrop.classList.remove('open')}
+function render(){document.getElementById('count').textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById('items').innerHTML=cart.length?cart.map(x=>`<div class="cart-row"><div><b>${x.name}</b><br><span style="color:#9db1bd">${x.qty} × ${money(x.price)}</span></div><div>${money(x.qty*x.price)}<br><button class="remove" data-remove="${x.id}">Remover</button></div></div>`).join(''):'<p style="color:#9db1bd">Seu carrinho está vazio.</p>';document.getElementById('total').textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0))}
+document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{const p=products.find(x=>x.id===+b.dataset.id),found=cart.find(x=>x.id===p.id);found?found.qty++:cart.push({...p,qty:1});render();b.textContent='Adicionado ✓';setTimeout(()=>b.textContent='Adicionar ao carrinho',900)}));
+document.getElementById('items').addEventListener('click',e=>{if(e.target.dataset.remove){cart=cart.filter(x=>x.id!==+e.target.dataset.remove);render()}});
+document.getElementById('openCart').onclick=showCart;document.getElementById('closeCart').onclick=hideCart;backdrop.onclick=hideCart;
+document.getElementById('checkout').onclick=()=>alert('Prévia demonstrativa: conecte um provedor de pagamento e configure os dados da loja antes de aceitar pedidos reais.');
+document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.product').forEach(p=>p.style.display=p.dataset.name.toLowerCase().includes(q)?'':'none')});
+render();
+</script>
+</body></html>
